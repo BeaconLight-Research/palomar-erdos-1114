@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1114: Rolle Separation of Derivative Zeros"
+  description: >-
+    A self-contained Lean 4 / Mathlib formalization of the Rolle's theorem root-separation
+    result for Erdős Problem 1114: if a real polynomial f ∈ ℝ[X] of degree N + 1 has N + 1
+    equally spaced real zeros a + d * j (0 ≤ j ≤ N, d > 0), then each open interval
+    (a + d * k, a + d * (k + 1)) for 0 ≤ k < N contains a unique zero of f', and every zero
+    of f' lies in one of these N intervals. The proof applies Rolle's theorem on each of the
+    N consecutive intervals to obtain N pairwise distinct zeros of f', then matches the
+    resulting N-element set against the root finset of f' using deg(f') ≤ N and f' ≠ 0.
+    The statement matches Erdos1114.erdos_1114.variants.rolle in
+    google-deepmind/formal-conjectures at pinned commit
+    fd5737c67684dc91279cdb2d54f7627e5e924b3c verbatim.
+  authors:
+    - "Drew Garman (@idirectships)"
+  license: "MIT"
+  responsible_maintainers:
+    - "Drew Garman (@idirectships)"
+
+classification:
+  arxiv: ["math.CA", "math.NT"]
+  msc2020: ["12D10", "26C10"]
+
+sources:
+  - title: "Proof of a conjecture of P. Erdős"
+    authors:
+      - "Elemér Bálint"
+    type: "article"
+    location: "Matematikai Lapok 11 (1960), 33-40"
+    relationship: "formalizes"
+    note: "Formalizes the Rolle's theorem separation of the N zeros of f' between the N + 1 equally spaced real roots of f."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 1114 (Formal Conjectures statement erdos_1114.variants.rolle)"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "problem-list curator"
+      - name: "The Formal Conjectures Authors"
+        role: "statement formalizer"
+    id: "https://www.erdosproblems.com/1114"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/ErdosProblems/1114.lean"
+    relationship: "adapts"
+    note: "Pinned to commit fd5737c67684dc91279cdb2d54f7627e5e924b3c. Reproduces erdos_1114.variants.rolle verbatim on top of Mathlib."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves Erdos1114.erdos_1114.variants.rolle completely with zero sorries, zero
+    native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+    The gap-monotonicity theorem erdos_1114 is outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-3.1-pro"]
+      framework: "Lean 4 / Mathlib interactive proof development"
+      tool_setup: "AI-assisted proof engineering verified with Lean 4.35.0 kernel and Mathlib"
+  notes: >-
+    Theorem signature was audited line-by-line against upstream
+    FormalConjectures/ErdosProblems/1114.lean at commit fd5737c67684dc91279cdb2d54f7627e5e924b3c;
+    all proofs are machine-checked by Lean's kernel.
+
+fidelity:
+  divergences: >-
+    None. Erdos1114.erdos_1114.variants.rolle is reproduced verbatim from
+    FormalConjectures/ErdosProblems/1114.lean at pinned commit
+    fd5737c67684dc91279cdb2d54f7627e5e924b3c using only standard Mathlib imports.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Drew Garman"
+  notes: >-
+    Verified exact statement correspondence against FormalConjectures/ErdosProblems/1114.lean,
+    confirmed zero warnings/errors under lake --wfail build Erdos1114 and
+    lake --wfail build Solution, confirmed exact type equality between Challenge and Solution
+    environments, and verified #print axioms reports only [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos1114"
+  statements:
+    - source: "Erdős Problem 1114 / FormalConjectures 1114.lean rolle"
+      lean: "Erdos1114.erdos_1114.variants.rolle"
+      module: "Erdos1114"
+      status: "proved"
+      note: "Exact match to upstream signature; proved via Rolle's theorem and polynomial root-counting."
+
+acknowledgements: "Built with Lean 4 and Mathlib."
